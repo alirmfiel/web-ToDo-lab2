@@ -1,3 +1,4 @@
+
 document.title = "To-Do List";
 
 const stylesheet = document.createElement("link");
@@ -32,8 +33,6 @@ calendar.className = "calendar";
 
 const week = document.createElement("div");
 week.className = "week";
-
-const weekDays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 weekDays.forEach(day => {
     const dayElement = document.createElement("div");
@@ -99,12 +98,6 @@ searchDate.setAttribute("aria-label", "Поиск по дате");
 const statusFilter = document.createElement("select");
 statusFilter.id = "status-filter";
 
-const statuses = [
-    ["all", "Все задачи"],
-    ["active", "Активные"],
-    ["completed", "Выполненные"]
-];
-
 statuses.forEach(status => {
     const option = document.createElement("option");
     option.value = status[0];
@@ -114,12 +107,6 @@ statuses.forEach(status => {
 
 const sortSelect = document.createElement("select");
 sortSelect.id = "sort-select";
-
-const sortOptions = [
-    ["manual", "Мой порядок"],
-    ["asc", "Сначала ранние"],
-    ["desc", "Сначала поздние"]
-];
 
 sortOptions.forEach(sort => {
     const option = document.createElement("option");
@@ -142,14 +129,7 @@ tasksSection.append(tasksHeading, filters, taskList, emptyMessage);
 main.append(calendar, formSection, tasksSection);
 document.body.append(header, main);
 
-
 const today = new Date();
-
-const months = [
-    "январь", "февраль", "март", "апрель",
-    "май", "июнь", "июль", "август",
-    "сентябрь", "октябрь", "ноябрь", "декабрь"
-];
 
 currentMonth.textContent = `${months[today.getMonth()]} ${today.getFullYear()}`;
 
@@ -194,7 +174,6 @@ let draggedTaskId = null;
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
-
 
 function renderTasks() {
     taskList.replaceChildren();
@@ -431,7 +410,6 @@ taskForm.addEventListener("submit", event => {
 });
 
 renderTasks();
-
 
 searchInput.addEventListener("input", renderTasks);
 
